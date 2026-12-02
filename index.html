@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>GG4 — Sleek Web OS</title>
+  <link id="gg4-stylesheet" rel="stylesheet" href="styles.css?v=2026-12-02.1" />
+</head>
+<body>
+  <!-- Animated Startup Screen -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-content">
+      <div class="gg4-logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="96" height="96">
+          <defs>
+            <linearGradient id="gg4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--accent, #38bdf8)" />
+              <stop offset="100%" stop-color="#818cf8" />
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="104" height="104" rx="26" fill="none" stroke="url(#gg4Grad)" stroke-width="5" class="logo-frame" />
+          <path d="M52 38 H34 A10 10 0 0 0 24 48 V72 A10 10 0 0 0 34 82 H52 V60 H40" fill="none" stroke="url(#gg4Grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="logo-path" />
+          <path d="M92 38 V82 M70 38 V62 H96" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="logo-path" />
+        </svg>
+      </div>
+      <h1 class="boot-title">GG4</h1>
+      <p id="boot-status" class="boot-subtitle">Initializing sleek workspace...</p>
+      <div class="boot-progress-track">
+        <div id="boot-progress-bar" class="boot-progress-bar"></div>
+      </div>
+      <button id="boot-skip-btn" class="boot-skip-btn" type="button">Click anywhere or press any key to skip</button>
+    </div>
+  </div>
+
+  <!-- Desktop Environment -->
+  <main id="desktop" class="desktop" aria-label="GG4 Desktop">
+    <!-- Desktop Icons Grid -->
+    <div id="desktop-icons" class="desktop-icons" role="list"></div>
+
+    <!-- Drop Zone Overlay for Local Files -->
+    <div id="global-drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+      <div class="drop-overlay-card">
+        <div class="drop-icon">📂</div>
+        <h2>Drop files to open in GG4</h2>
+        <p>Supports text, images, audio, video, and PDF files</p>
+      </div>
+    </div>
+
+    <!-- Window Layer -->
+    <div id="window-container" class="window-container"></div>
+
+    <!-- Update / System Toast Banner -->
+    <div id="system-toast" class="system-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Start Menu -->
+    <aside id="start-menu" class="start-menu hidden" aria-label="GG4 Start Menu">
+      <div class="start-header">
+        <div class="start-brand">
+          <span class="start-badge">GG4</span>
+          <div>
+            <div class="start-os-name">GG4 Web OS</div>
+            <div id="start-version-label" class="start-os-ver">Build 2026-12-02.1</div>
+          </div>
+        </div>
+        <input id="start-search" class="start-search" type="search" placeholder="Search apps & actions..." autocomplete="off" />
+      </div>
+
+      <div class="start-section-label">Applications</div>
+      <div id="start-apps-grid" class="start-apps-grid"></div>
+
+      <div class="start-footer">
+        <button id="start-open-local-btn" class="start-action-btn" type="button" title="Open file from your Chromebook or PC">
+          <span>📂</span> Open Local File
+        </button>
+        <button id="start-reboot-btn" class="start-action-btn" type="button" title="Restart GG4">
+          <span>🔄</span> Restart
+        </button>
+      </div>
+    </aside>
+
+    <!-- Bottom Taskbar -->
+    <footer id="taskbar" class="taskbar" role="navigation" aria-label="Taskbar">
+      <div class="taskbar-left">
+        <button id="start-btn" class="start-btn" type="button" aria-expanded="false" aria-controls="start-menu" title="GG4 Start Menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" />
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.75" />
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.75" />
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor" />
+          </svg>
+          <span>GG4</span>
+        </button>
+      </div>
+
+      <div id="taskbar-windows" class="taskbar-windows" role="tablist" aria-label="Open Windows"></div>
+
+      <div class="taskbar-right">
+        <button id="quick-theme-btn" class="tray-btn" type="button" title="Toggle Dark/Light Theme">🌓</button>
+        <div id="tray-status" class="tray-status" title="System & Network Status">
+          <span id="tray-net">● Online</span>
+          <span id="tray-battery"></span>
+        </div>
+        <button id="tray-clock-btn" class="tray-clock" type="button" title="Date & Time">
+          <span id="clock-time">12:00 PM</span>
+          <span id="clock-date">12/02/2026</span>
+        </button>
+        <button id="show-desktop-btn" class="show-desktop-btn" type="button" title="Minimize All Windows"></button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Hidden Global File Inputs (ChromeOS & Windows Safe) -->
+  <input id="global-file-input" type="file" multiple hidden />
+  <input id="global-folder-input" type="file" webkitdirectory directory multiple hidden />
+
+  <script id="gg4-script" src="app.js?v=2026-12-02.1"></script>
+</body>
+</html>
